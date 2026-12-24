@@ -3,11 +3,16 @@ import { Activity, ArrowRight, FlaskConical, Flame, Target, Trophy } from 'lucid
 import { useStore, todayISO, type Session } from '@/store';
 import { computeStats, levelFor, totalXp } from '@/lib/badges';
 import { Card } from '@/components/ui';
+import { FOCUS_ONLY } from '@/lib/focus';
 import { fmtDate, t, td, useT } from '@/i18n';
 
 const TYPE_ICON = { swing: Activity, homelab: FlaskConical, tracking: Target } as const;
 
 function sessionValue(s: Session) {
+  if (s.type === 'swing' && FOCUS_ONLY) {
+    if (s.swing?.view === 'atras') return t('focus.liveTilt', { deg: s.swing.metrics.spineAddressDeg });
+    return s.tempoRatio != null ? `${t('focus.tempoTitle')} ${s.tempoRatio}:1` : '';
+  }
   if (s.type === 'swing' && s.score != null) return `${s.score}/100`;
   if (s.type === 'tracking') return s.flightOnly ? `${t('home.flightOnly')}${s.shapeManual ? ` · ${t('home.yourLabel', { shape: td(`shape.${s.shapeManual}`) })}` : ''}` : t('home.shots', { n: s.shots ?? 0 });
   if (s.type === 'homelab') return t('home.minutes', { n: s.minutes ?? 0 });
@@ -22,7 +27,7 @@ export default function Home() {
   const fecha = fmtDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' });
 
   const tools = [
-    { to: '/swing', icon: Activity, title: t('home.type.swing'), text: mode === 'casa' ? t('home.swingTextCasa') : t('home.swingTextCancha'), show: true },
+    { to: '/swing', icon: Activity, title: t('home.type.swing'), text: mode === 'casa' ? t('home.swingTextCasa') : t(FOCUS_ONLY ? 'focus.homeRange' : 'home.swingTextCancha'), show: true },
     { to: '/homelab', icon: FlaskConical, title: t('home.type.homelab'), text: t('home.homelabText'), show: mode === 'casa' },
     { to: '/tracking', icon: Target, title: t('home.type.tracking'), text: mode === 'casa' ? t('home.trackingTextCasa') : t('home.trackingTextCancha'), show: true },
   ].filter((t) => t.show);

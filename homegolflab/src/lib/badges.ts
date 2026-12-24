@@ -1,4 +1,5 @@
 /** Medallas: de cumplimiento (constancia) y de mérito (resultados). */
+import { badgeVisible } from './focus';
 
 export interface SessionLite {
   type: 'swing' | 'homelab' | 'tracking';
@@ -86,7 +87,7 @@ export const BADGES: Badge[] = [
 /** Devuelve los ids de medallas que corresponden y aún no están ganadas. */
 export function newBadges(stats: Stats, earned: string[]): string[] {
   const have = new Set(earned);
-  return BADGES.filter((b) => !have.has(b.id) && b.test(stats)).map((b) => b.id);
+  return BADGES.filter((b) => badgeVisible(b.id) && !have.has(b.id) && b.test(stats)).map((b) => b.id);
 }
 
 export const LEVELS = [

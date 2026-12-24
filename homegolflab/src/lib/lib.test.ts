@@ -315,7 +315,7 @@ describe('medallas', () => {
     const st = computeStats([s('2026-11-10', { score: 85 })], '2026-11-10');
     const first = newBadges(st, []);
     expect(first).toContain('first_session');
-    expect(first).toContain('score_80');
+    expect(first).not.toContain('score_80'); // enfoque en dos medidas: no hay medallas por nota
     expect(first).not.toContain('score_90');
     expect(newBadges(st, first)).toEqual([]);
   });

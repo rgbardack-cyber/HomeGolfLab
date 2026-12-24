@@ -14,6 +14,8 @@ Dueño: Ryan. Responder y escribir la interfaz en español.
 - Sin backend ni cuentas todavía: los datos se guardan en el dispositivo (`src/store.ts`, zustand persist). Perfil lleva a `/premium` (opciones de Premium y oferta Early Adopter de 119,99 USD) con la compra apagada (`PURCHASES_ENABLED = false`: «Disponible pronto», no cobra). El interruptor de Premium de prueba solo existe en builds internas (`PremiumTestSwitch`). Los pagos reales irán por compras dentro de las tiendas.
 
 ## Honestidad de las medidas
+**Enfoque en dos medidas (Ryan, 24 dic 2026):** con `FOCUS_ONLY` (`src/lib/focus.ts`) el swing muestra solo tempo (de frente) e inclinación del tronco al inicio y cuánto se repite (desde atrás), sin nota ni medallas por nota. Lo demás se sigue calculando y guardando. Las referencias (`REF`) son orientativas, de un estudio 2D pequeño sin validar contra la app.
+
 No mostrar números que la app no mide. El swing reporta lo estimable desde la postura (tempo, giros, postura, cabeza, cadera, y manos y brazos al inicio y en el tope). El ball tracking con cámara mide putts y chips rodados; el swing completo se registra a mano.
 
 Lo que se aprendió al probar con swings reales (nov 2026, cuatro swings de una profesional en un video de Wikimedia Commons, más unas 50 fotos):

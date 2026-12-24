@@ -10,9 +10,9 @@ describe('sesión en vivo (#18: no guardar dos veces ni arrastrar swings)', () =
     expect(drainLiveSwings({ current: [] })).toBeNull();
   });
 
-  it('guarda el mejor swing y la cuenta', () => {
+  it('sin nota guarda el swing más reciente (el primero de la lista) y la cuenta', () => {
     const p = liveSessionPayload([sw(60), sw(82, 2.8), sw(70)]);
-    expect(p).toMatchObject({ type: 'swing', live: true, score: 82, tempoRatio: 2.8, shots: 3 });
+    expect(p).toMatchObject({ type: 'swing', live: true, score: 60, tempoRatio: 3, shots: 3 });
   });
 
   it('es idempotente: dos cierres seguidos (doble toque) guardan una sola vez', () => {

@@ -10,7 +10,7 @@ Versión de trabajo 1, 23 nov 2026. Los textos entre [CORCHETES] son datos o dec
 HomeGolf LAB la ofrece [nombre legal, domicilio, correo]. Para usarla necesitas tener al menos [13] años [PROPUESTA; el abogado confirma la edad]. Si eres menor de [18], necesitas el permiso de tu madre, padre o tutor para hacer compras.
 
 ## 2. Qué es la app y qué no es
-Es una herramienta de práctica. Las medidas del swing, las notas y los consejos son **estimaciones** a partir de video de un teléfono: no son un diagnóstico, no reemplazan a un instructor y no garantizan resultados. Los números que muestra la app son los que mide; lo que no mide no se afirma.
+Es una herramienta de práctica. Las medidas del swing, las notas y los consejos son **estimaciones** a partir de video de un teléfono: no son un diagnóstico, no reemplazan a un instructor y no garantizan resultados. Los números que muestra la app son los que mide; lo que no mide no se afirma. Las medidas salen de video 2D de tu teléfono y parte de las referencias viene de estudios con otra forma de medir (incluida captura 3D): no son 100 % exactas. [BORRADOR 24 dic 2026: lo revisa el abogado.]
 
 ## 3. Home Lab: aviso de seguridad y límite de responsabilidad
 **Aviso completo** (el mismo que la app muestra una vez antes de la primera sesión; en cada espacio nuevo sale un recordatorio corto):

@@ -25,6 +25,8 @@ import { createLiveDetector, detectResilient, drawSkeleton, loadPose, PoseFailur
 import { seekVideo } from '@/lib/videoSeek';
 import { CLUBS } from '@/lib/tracking';
 import { Button, Card, Notice, PageHeader, PremiumGate, ScoreRing, Segmented, Stat } from '@/components/ui';
+import { FocusResult } from '@/components/FocusResult';
+import { FOCUS_ONLY } from '@/lib/focus';
 import RecordingTips from '@/components/RecordingTips';
 import { fmtDate, t } from '@/i18n';
 import { clubLabel } from '@/lib/tracking';
@@ -97,7 +99,7 @@ export default function Swing() {
       </div>
       {tab === 'video' ? <UploadAnalyzer view={view} /> : premium ? <LiveAnalyzer view={view} /> : (
         <PremiumGate title={t('sw.039')}>
-          {t('sw.006')}
+          {t(FOCUS_ONLY ? 'focus.liveIntro' : 'sw.006')}
         </PremiumGate>
       )}
     </div>
@@ -300,6 +302,17 @@ export function SwingResultView({ r, shots }: { r: SwingResult; shots?: Shot[] }
   const tempo = (
     <Stat label={t('sw.041')} value={`${r.metrics.tempoRatio}:1`} tone={tone(r.metrics.tempoRatio >= TEMPO.fastOk && r.metrics.tempoRatio <= TEMPO.slowOk, r.metrics.tempoRatio >= TEMPO.fastBad && r.metrics.tempoRatio <= TEMPO.slowBad)} />
   );
+  const photos = shots && shots.length > 0 && (
+    <div className="grid grid-cols-3 gap-2">
+      {shots.map((sh) => (
+        <figure key={sh.label} className="space-y-1">
+          <img src={sh.url} alt={sh.label} className="w-full rounded-xl bg-black" />
+          <figcaption className="text-[11px] uppercase tracking-wide text-muted-foreground text-center">{sh.label}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+  if (FOCUS_ONLY) return <div className="space-y-4"><FocusResult r={r} />{photos}</div>;
   return (
     <div className="space-y-4">
       <Card className="flex items-center gap-4">
@@ -310,16 +323,7 @@ export function SwingResultView({ r, shots }: { r: SwingResult; shots?: Shot[] }
         </div>
       </Card>
 
-      {shots && shots.length > 0 && (
-        <div className="grid grid-cols-3 gap-2">
-          {shots.map((sh) => (
-            <figure key={sh.label} className="space-y-1">
-              <img src={sh.url} alt={sh.label} className="w-full rounded-xl bg-black" />
-              <figcaption className="text-[11px] uppercase tracking-wide text-muted-foreground text-center">{sh.label}</figcaption>
-            </figure>
-          ))}
-        </div>
-      )}
+      {photos}
 
       <HipLineCard r={r} withShots={!!shots?.length} />
 
@@ -530,7 +534,7 @@ async function captureKeyFrames(v: HTMLVideoElement, frames: Frame[], r: SwingRe
   // Línea de caderas: una vertical donde estaban al inicio y un círculo donde están en cada foto.
   const tStart = r.times.address;
   const start = frames.find((x) => x.t === tStart);
-  const hips = hipLine(r);
+  const hips = FOCUS_ONLY ? null : hipLine(r);
   const drawHipLine = (f: Frame, key: 'address' | 'top' | 'impact', unit: number) => {
     if (!start || !hips) return;
     const cx = (fr: Frame) => ((fr.lm[LM.L_HIP].x + fr.lm[LM.R_HIP].x) / 2) * canvas.width;
@@ -572,7 +576,7 @@ async function captureKeyFrames(v: HTMLVideoElement, frames: Frame[], r: SwingRe
       if (shaft && shaft.confidence < SHAFT_MIN_CONFIDENCE) shaft = null;
       out[key] = shaft;
       drawSkeleton(ctx, f.lm, canvas.width, canvas.height);
-      if (shaft) {
+      if (shaft && !FOCUS_ONLY) {
         ctx.strokeStyle = '#ff4fd8'; ctx.lineWidth = Math.max(3, canvas.width / 150); ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(hands.x, hands.y); ctx.lineTo(shaft.tip.x, shaft.tip.y); ctx.stroke();
       }
@@ -1038,7 +1042,7 @@ function LiveAnalyzer({ view }: { view: ViewChoice }) {
             if (recRef.current) marksRef.current.push({ from: recRef.current.markAt(r.swing[0].t), to: recRef.current.markAt(r.swing[r.swing.length - 1].t) });
             swingsRef.current = [res, ...swingsRef.current];
             setSwings(swingsRef.current);
-            setStatus(`Swing ${swingsRef.current.length}: ${res.score}/100`);
+            setStatus(FOCUS_ONLY ? t('focus.liveSaved', { n: swingsRef.current.length }) : `Swing ${swingsRef.current.length}: ${res.score}/100`);
           } else setStatus(t('sw2.liveReadFail'));
         }
       };
@@ -1108,11 +1112,19 @@ function LiveAnalyzer({ view }: { view: ViewChoice }) {
             <div className="absolute top-3 left-3 right-3 bg-black/60 text-white text-sm font-medium rounded-xl px-3 py-2 text-center">{status}</div>
             {last && (
               <div className="absolute bottom-3 left-3 right-3 bg-black/70 text-white rounded-xl px-4 py-3 flex items-center gap-3">
-                <span className="font-heading text-4xl font-bold">{last.score}</span>
-                <span className="text-sm leading-snug">
-                  <span className="block opacity-70">{last.view === 'atras' ? t('sw2.liveTempoDtl', { ratio: last.metrics.tempoRatio, deg: last.metrics.spineAddressDeg }) : t('sw2.liveTempoFace', { ratio: last.metrics.tempoRatio, deg: last.metrics.shoulderTurnDeg })}</span>
-                  <span className="block font-semibold">{topIssue ? topIssue.title : t('sw2.liveSolid')}</span>
-                </span>
+                {FOCUS_ONLY ? (
+                  <span className="text-lg font-semibold leading-snug">
+                    {last.view === 'atras' ? t('focus.liveTilt', { deg: last.metrics.spineAddressDeg }) : t('focus.liveTempo', { back: last.metrics.backswingSec, down: last.metrics.downswingSec })}
+                  </span>
+                ) : (
+                  <>
+                  <span className="font-heading text-4xl font-bold">{last.score}</span>
+                  <span className="text-sm leading-snug">
+                    <span className="block opacity-70">{last.view === 'atras' ? t('sw2.liveTempoDtl', { ratio: last.metrics.tempoRatio, deg: last.metrics.spineAddressDeg }) : t('sw2.liveTempoFace', { ratio: last.metrics.tempoRatio, deg: last.metrics.shoulderTurnDeg })}</span>
+                    <span className="block font-semibold">{topIssue ? topIssue.title : t('sw2.liveSolid')}</span>
+                  </span>
+                  </>
+                )}
               </div>
             )}
           </>
@@ -1139,7 +1151,7 @@ function LiveAnalyzer({ view }: { view: ViewChoice }) {
       {!on && !interrupted && swings.length > 0 && (
         <>
           <Notice tone="ok">{t('sw2.liveSaved', { count: nSwings(swings.length) })}</Notice>
-          <SwingResultView r={swings.reduce((a, b) => (b.score > a.score ? b : a))} />
+          <SwingResultView r={FOCUS_ONLY ? swings[0] : swings.reduce((a, b) => (b.score > a.score ? b : a))} />
         </>
       )}
     </div>

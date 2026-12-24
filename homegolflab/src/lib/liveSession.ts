@@ -1,4 +1,5 @@
 import type { SwingResult } from './swing';
+import { FOCUS_ONLY } from './focus';
 
 /** Datos de la sesión en vivo que se guarda al terminar (el mejor swing y cuántos hubo). */
 export interface LiveSessionPayload {
@@ -12,7 +13,8 @@ export interface LiveSessionPayload {
 
 export function liveSessionPayload(list: SwingResult[]): LiveSessionPayload | null {
   if (!list.length) return null;
-  const best = list.reduce((a, b) => (b.score > a.score ? b : a));
+  // Sin nota no hay "mejor" swing: se guarda el más reciente (la lista llega del más nuevo al más viejo).
+  const best = FOCUS_ONLY ? list[0] : list.reduce((a, b) => (b.score > a.score ? b : a));
   return { type: 'swing', live: true, score: best.score, tempoRatio: best.metrics.tempoRatio, swing: best, shots: list.length };
 }
 
