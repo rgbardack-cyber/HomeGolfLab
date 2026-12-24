@@ -2,7 +2,7 @@
 
 Compara lo que dice la app con lo que anotó una persona en cada clip. Los umbrales están fijados en `docs/protocolo-validacion.md` (23 nov 2026) y viven en `UMBRALES` de `medir.mjs`: **no se cambian para que algo pase**.
 
-**Estado (23 nov 2026): no medido. Los clips no llegaron.** El script solo se probó con datos sintéticos (`medir.test.mjs`).
+**Estado (24 nov 2026): no medido. Los clips no llegaron.** `medir.mjs` solo se probó con datos sintéticos (`medir.test.mjs`); el exportador existe y está probado con dos clips de prueba (ver su sección).
 
 ```powershell
 node scripts/validacion/medir.mjs --referencias referencias.csv --marcas marcas.csv --salida salida-app.json --out resultados.md --json resultados.json
@@ -30,9 +30,29 @@ node scripts/validacion/medir.mjs --referencias referencias.csv --marcas marcas.
 }
 ```
 
-   `launchAngleDeg` es el que calcula la app (`src/lib/ballflight.ts`); `puntos` son los de `TrackResult`, con el número de cuadro (`cuadro`). **Falta** una herramienta que exporte este JSON desde la app: hoy hay que sacarlo a mano o con un gancho de desarrollo. Anotado como pendiente.
+   `launchAngleDeg` es el que calcula la app (`src/lib/ballflight.ts`); `puntos` son los de `TrackResult`, con el número de cuadro (`cuadro`). Lo genera `exportar-salida-app.mjs` (siguiente sección).
 
 El tipo de clip sale del nombre: `driver-`, `hierro7-`, `wedge-` (tiros), `dificil-` y `swing-`.
+
+## Exportar `salida-app.json` desde la app (`exportar-salida-app.mjs`)
+
+Corre el MISMO análisis de la app sobre una carpeta de clips, con Chrome sin pantalla, y deja el JSON. No cambia ninguna regla ni umbral de la app: la maneja como lo haría una persona.
+
+```powershell
+# terminal 1 (dentro de homegolflab/): la app en desarrollo, porque los ganchos __hglDebug y __hglBall solo existen ahí
+npm run dev -- --port 5199 --strictPort
+# terminal 2:
+node scripts/validacion/exportar-salida-app.mjs --clips <carpeta-de-clips> --marcas marcas.csv --out salida-app.json
+```
+
+- **Herramientas:** `puppeteer-core` y `ffmpeg-static` en `HGL_TOOLS` (por defecto `C:/Users/Ryan/dev/hgl-video-tools`) y Chrome en `HGL_CHROME`.
+- **Swing (`swing-*`):** pestaña Swing, un navegador limpio por clip, «Analizar swing». Lee la vista y los instantes de inicio, tope e impacto.
+- **Tiros (`driver-`, `hierro7-`, `wedge-`, `dificil-`):** pestaña Video de Ball tracking. Toca la bola donde la marcaste (`cuadro1`, `x1`, `y1` de `marcas.csv`), arranca 0,3 s antes y pulsa «Seguir la bola». Un clip sin fila en `marcas.csv`, o con `sin_marca = 1`, se **omite** y el JSON dice por qué (`omitido`).
+- **Número de cuadro:** `round(milisegundos del video × fps ÷ 1000)`, con los fps leídos del archivo (ffmpeg). Es la misma convención de las marcas a mano.
+- Cada clip usa un contexto de navegador nuevo: la cuota gratis (1 análisis al día) y el candado de 15 minutos no se agotan entre clips.
+- Un clip que falla deja `error` en vez de datos inventados; `medir.mjs` lo cuenta como no detectado o sin eventos. `--solo a.mp4,b.mp4` corre solo esos; `HGL_DEBUG_DIR=<carpeta>` guarda una captura si no se puede pulsar «Seguir la bola».
+
+**Probado (24 nov 2026) solo con clips que no validan nada:** un swing 2D sintético (leyó vista «frente», inicio 36, tope 63, impacto 73 a 30 fps) y un clip real viejo de hierro 5 usado como `hierro7-` con el toque del 19 nov. En el segundo la app dijo «no detectado» y dio 3 puntos, lo mismo que dice su documentación (sin referencia de vuelo). **No hay ninguna medición de precisión**: faltan los 55 clips y sus marcas.
 
 ## Qué calcula
 

@@ -45,7 +45,9 @@ export interface ServerConfig {
 export function readConfig(env: Record<string, string | undefined>): { config: ServerConfig; problems: string[] } {
   const problems: string[] = [];
   const v = (k: string) => (env[k] ?? '').trim();
-  const production = v('NODE_ENV') === 'production';
+  // Falla cerrado: solo NODE_ENV=development o test es permisivo. Si la variable falta o tiene otro valor, se trata como producción
+  // (revisión de código del 24 nov 2026: antes un NODE_ENV vacío se saltaba todas las guardas).
+  const production = v('NODE_ENV') !== 'development' && v('NODE_ENV') !== 'test';
   const devClaim = v('ENTITLEMENTS_DEV_CLAIM') === '1';
   const devSecret = v('ENTITLEMENTS_DEV_SECRET');
 
@@ -64,7 +66,7 @@ export function readConfig(env: Record<string, string | undefined>): { config: S
   if (!MODEL_RE.test(coachModel)) problems.push('COACH_MODEL no parece un nombre de modelo de Claude.');
   if (!MODEL_RE.test(scanModel)) problems.push('SCAN_MODEL no parece un nombre de modelo de Claude.');
 
-  if (production && devClaim) problems.push('ENTITLEMENTS_DEV_CLAIM=1 no se permite con NODE_ENV=production: entrega pases sin recibo.');
+  if (production && devClaim) problems.push('ENTITLEMENTS_DEV_CLAIM=1 no se permite en producción (NODE_ENV distinto de development o test): entrega pases sin recibo.');
   if (devClaim && devSecret.length < 16) problems.push('ENTITLEMENTS_DEV_CLAIM=1 exige ENTITLEMENTS_DEV_SECRET de al menos 16 caracteres (encabezado x-hgl-dev-secret).');
   if (production && v('ENTITLEMENTS_ENABLED') === '1' && !RECEIPT_VERIFIER_AVAILABLE) {
     problems.push('ENTITLEMENTS_ENABLED=1 no se permite en producción sin verificador de recibos de las tiendas (todavía no existe).');
@@ -100,6 +102,13 @@ export function clientIp(headers: Headers, remoteAddress: string | undefined, tr
   return isIP(last) ? last : socketIp;
 }
 
+/** ¿Es una dirección IPv4 privada de red local (10.x.x.x o 192.168.x.x)? Un nombre como `10.evil.com` NO lo es. */
+export function isPrivateLanHost(host: string): boolean {
+  if (isIP(host) !== 4) return false;
+  const [a, b] = host.split('.').map(Number);
+  return a === 10 || (a === 192 && b === 168);
+}
+
 /** Límite de peticiones por clave en una ventana de tiempo. Se limpia solo: no crece sin tope con IPs distintas. */
 export class RateLimiter {
   private max: number;
@@ -117,24 +126,31 @@ export class RateLimiter {
   hit(key: string, now: number = Date.now()): boolean {
     this.sweep(now);
     const recent = (this.hits.get(key) ?? []).filter((t) => now - t < this.windowMs);
-    if (recent.length >= this.max) { this.hits.set(key, recent); return true; }
+    if (recent.length >= this.max) { this.hits.delete(key); this.hits.set(key, recent); return true; }
     recent.push(now);
+    // Se borra y se vuelve a insertar: el Map conserva el orden de inserción, y así el orden es el de la actividad más reciente.
+    this.hits.delete(key);
     this.hits.set(key, recent);
+    this.evict();
     return false;
   }
 
   size(): number { return this.hits.size; }
 
   private sweep(now: number) {
-    if (now - this.lastSweep < this.windowMs / 10 && this.hits.size <= this.maxKeys) return;
+    if (now - this.lastSweep < this.windowMs / 10) return;
     this.lastSweep = now;
     for (const [k, ts] of this.hits) {
       if (!ts.some((t) => now - t < this.windowMs)) this.hits.delete(k);
     }
-    // Si aun así hay demasiadas claves activas, se descartan las más antiguas (Map conserva el orden de inserción).
-    for (const k of this.hits.keys()) {
-      if (this.hits.size <= this.maxKeys) break;
-      this.hits.delete(k);
+  }
+
+  /** Con demasiadas claves activas se descarta la de actividad más antigua (la primera del Map). Es O(1). */
+  private evict() {
+    while (this.hits.size > this.maxKeys) {
+      const oldest = this.hits.keys().next().value;
+      if (oldest === undefined) break;
+      this.hits.delete(oldest);
     }
   }
 }
