@@ -6,6 +6,8 @@ import { BADGES } from '@/lib/badges';
 import { anyMediaFlag, getFlags } from '@/lib/flags';
 import { runCleanup } from '@/lib/media/cleanup';
 import { useT, type Key } from '@/i18n';
+import { TermsGate } from '@/components/Terms';
+import { termsAccepted } from '@/lib/terms';
 import { getMediaStore } from '@/lib/media/store';
 import Home from '@/pages/Home';
 import Swing from '@/pages/Swing';
@@ -66,12 +68,14 @@ function UnlockToast() {
 export default function App() {
   const { t, locale } = useT();
   const name = useStore((s) => s.profile.name);
+  const accepted = useStore((s) => termsAccepted(s.termsAccepted));
   // Al arrancar: borra exportaciones y grabaciones temporales de más de 24 h y respeta el tope de espacio (F2.3).
   // Solo si hay funciones de video encendidas: si no, la app ni abre el almacén de medios.
   useEffect(() => {
     if (!anyMediaFlag(getFlags())) return;
     void getMediaStore().then((st) => runCleanup(st, useStore.getState().sessions)).catch(() => undefined);
   }, []);
+  if (!accepted) return <TermsGate />;
   return (
     <div className="min-h-full flex flex-col">
       <header className="sticky top-0 z-40 bg-card/95 backdrop-blur border-b border-border" style={{ paddingTop: 'env(safe-area-inset-top)' }}>

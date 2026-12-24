@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { TermsText } from '@/components/Terms';
 import { Link } from 'react-router-dom';
 import { Check, Crown, User } from 'lucide-react';
 import { useStore } from '@/store';
@@ -85,6 +86,11 @@ export default function Perfil() {
       {flags.consentFlow && <ConsentCard />}
 
       {INTERNAL && <FlagsPanel />}
+
+      <details className="rounded-2xl border border-border bg-card p-4">
+        <summary className="font-medium cursor-pointer">{t('terms.view')}</summary>
+        <div className="pt-3"><TermsText /></div>
+      </details>
 
       <Card className="space-y-3">
         <h2 className="font-heading text-lg font-semibold">{t('perfil.dataTitle')}</h2>
