@@ -43,7 +43,7 @@ const secret = randomBytes(12).toString('hex'); // 24 caracteres, no se imprime
 const dir = mkdtempSync(join(tmpdir(), 'hgl-smoke-'));
 const srv = spawn(process.execPath, ['server/index.ts'], {
   cwd: APP,
-  env: { ...baseEnv, PORT: '5199', ANTHROPIC_API_KEY: 'clave-falsa-no-es-real', ANTHROPIC_BASE_URL: 'http://127.0.0.1:5198', ENTITLEMENTS_ENABLED: '1', ENTITLEMENTS_DEV_CLAIM: '1', ENTITLEMENTS_DEV_SECRET: secret, ENTITLEMENTS_FILE: join(dir, 'e.json'), DAILY_TOKEN_BUDGET: '17000', TRUST_PROXY: '1' },
+  env: { ...baseEnv, NODE_ENV: 'development', PORT: '5199', ANTHROPIC_API_KEY: 'clave-falsa-no-es-real', ANTHROPIC_BASE_URL: 'http://127.0.0.1:5198', ENTITLEMENTS_ENABLED: '1', ENTITLEMENTS_DEV_CLAIM: '1', ENTITLEMENTS_DEV_SECRET: secret, ENTITLEMENTS_FILE: join(dir, 'e.json'), DAILY_TOKEN_BUDGET: '17000', TRUST_PROXY: '1' },
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 let log = '';

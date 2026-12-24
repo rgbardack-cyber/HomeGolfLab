@@ -15,7 +15,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { z } from 'zod';
 import { Entitlements, FileStore, validUserId } from './entitlements.ts';
-import { DailyBudget, RateLimiter, SCAN_TOKENS_ESTIMATE, UNAVAILABLE_TODAY_MESSAGE, clientIp, readConfig, secretMatches } from './guards.ts';
+import { DailyBudget, RateLimiter, SCAN_TOKENS_ESTIMATE, UNAVAILABLE_TODAY_MESSAGE, clientIp, isPrivateLanHost, readConfig, secretMatches } from './guards.ts';
 import { LOCALES, isLocale } from '../src/i18n/core.ts';
 import { QUOTA_EXHAUSTED_MESSAGE, TOKENS_PER_ANALYSIS_ESTIMATE, quotaConfigFromEnv, tokensOfUsage, type ApiUsage } from '../src/lib/plans.ts';
 
@@ -30,6 +30,7 @@ const PORT = Number(process.env.PORT ?? 8787);
 const MAX_BODY_BYTES = 12 * 1024 * 1024;
 const MAX_IMAGES = 4;
 const limiter = new RateLimiter(10, 60 * 60 * 1000); // por dirección IP y por ruta
+const statusLimiter = new RateLimiter(60, 60 * 60 * 1000); // consulta de cuota, por dirección IP
 // Tope diario de tokens para todo el servidor (DAILY_TOKEN_BUDGET). Sin la variable no hay tope; en producción es obligatoria.
 const budget = new DailyBudget(config.dailyBudget);
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -118,7 +119,7 @@ function cors(req: IncomingMessage, res: ServerResponse) {
   let host = '';
   try { host = new URL(origin).hostname; } catch { /* origen inválido */ }
   // Desarrollo local y la app nativa (Capacitor) siempre; lo demás, solo si está en ALLOWED_ORIGINS.
-  const local = host === 'localhost' || host === '127.0.0.1' || /^(192\.168|10)\./.test(host);
+  const local = host === 'localhost' || host === '127.0.0.1' || isPrivateLanHost(host);
   if (local || ALLOWED_ORIGINS.includes(origin)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
@@ -275,7 +276,8 @@ function fallbackFor(model: string) {
 async function withSpend<T>(estimate: number, userId: string | undefined, fn: (onUsage: (u: ApiUsage) => void) => Promise<T>): Promise<T> {
   if (!budget.reserve(estimate)) throw new HttpError(503, UNAVAILABLE_TODAY_MESSAGE, { code: 'unavailable_today' });
   if (entitlements && userId) {
-    const r = entitlements.reserve(userId, estimate);
+    let r: ReturnType<Entitlements['reserve']>;
+    try { r = entitlements.reserve(userId, estimate); } catch (e) { budget.settle(estimate, 0); throw e; }
     if (!r.ok) { budget.settle(estimate, 0); throw new HttpError(429, QUOTA_EXHAUSTED_MESSAGE, { code: 'quota_exhausted', resetsAt: r.status.resetsAt }); }
   }
   let actual = 0;
@@ -283,7 +285,10 @@ async function withSpend<T>(estimate: number, userId: string | undefined, fn: (o
     return await fn((u) => { actual = tokensOfUsage(u); });
   } finally {
     budget.settle(estimate, actual);
-    if (entitlements && userId) entitlements.settle(userId, estimate, actual);
+    if (entitlements && userId) {
+      // Un fallo del almacén no debe tapar el resultado de una llamada que ya se hizo.
+      try { entitlements.settle(userId, estimate, actual); } catch (e) { console.error('No se pudo ajustar la cuota del usuario', e); }
+    }
   }
 }
 
@@ -326,11 +331,12 @@ const server = createServer(async (req, res) => {
   if (req.method === 'OPTIONS') { res.writeHead(204); res.end(); return; }
   const path = (req.url ?? '').split('?')[0];
   if (req.method === 'GET' && path === '/api/health') return send(res, 200, { ok: true });
+  const ip = clientIp(req.headers, req.socket.remoteAddress, config.trustProxy);
   if (req.method === 'POST' && path === '/api/entitlements/status') {
+    if (statusLimiter.hit(ip)) return send(res, 429, { error: 'Demasiadas solicitudes seguidas. Espera un rato e inténtalo de nuevo.' });
     const st = entitlementStatus(req);
     return st ? send(res, 200, st) : send(res, 404, { error: 'No encontrado.' });
   }
-  const ip = clientIp(req.headers, req.socket.remoteAddress, config.trustProxy);
   // Solo para desarrollo: entrega el pase sin recibo. Exige un secreto, pasa por el límite por IP y no arranca en producción (guards.ts).
   if (req.method === 'POST' && path === '/api/entitlements/dev-claim' && entitlements && config.devClaim) {
     if (limiter.hit(`${ip} ${path}`)) return send(res, 429, { error: 'Demasiadas solicitudes seguidas. Espera un rato e inténtalo de nuevo.' });

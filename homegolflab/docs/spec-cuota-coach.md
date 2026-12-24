@@ -1,5 +1,7 @@
 # Especificación: planes y cuota mensual del coach (bloque F)
 
+> **EN PAUSA POR R19 (24 nov 2026): la versión 1 sale sin IA.** La cuota del coach y el pase con coach no se activan. El código queda en el repo, apagado, para una versión futura. Las estimaciones de abajo no se midieron y no cambian el precio (ver `precio-sin-ia-2026-11-24.md`).
+
 Fecha: 23 nov 2026. Estado: **implementado en el servidor, apagado** (`ENTITLEMENTS_ENABLED` sin definir). Nada nuevo se ve en la app pública (R8).
 
 ## Qué hace
