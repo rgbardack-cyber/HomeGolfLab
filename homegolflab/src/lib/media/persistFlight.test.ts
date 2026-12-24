@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeStats, newBadges } from '../badges';
+import { BADGES, computeStats, type Stats } from '../badges';
 import { buildFlightTrack, type FlightTrack } from '../flightTrack';
 import { makeClock } from './clock';
 import { MemoryBackend } from './backends';
@@ -33,13 +33,15 @@ describe('persistFlight (F5.7)', () => {
   });
 
   it('una sesión flightOnly no cuenta como tracking: ni tiros ni medalla "En la mira"', () => {
+    // Se prueba la regla de la medalla directamente: en la versión 1 está escondida y `newBadges` no la otorga.
+    const enLaMira = (s: Stats) => BADGES.find((b) => b.id === 'first_tracking')!.test(s);
     const base = { type: 'tracking' as const, mode: 'casa' as const, date: '2026-11-19' };
     const withFlight = computeStats([{ ...base, flightOnly: true }], '2026-11-19');
     expect(withFlight.tracking).toBe(0);
     expect(withFlight.shots).toBe(0);
-    expect(newBadges(withFlight, [])).not.toContain('first_tracking');
+    expect(enLaMira(withFlight)).toBe(false);
     const real = computeStats([{ ...base, shots: 6 }], '2026-11-19');
     expect(real.tracking).toBe(1);
-    expect(newBadges(real, [])).toContain('first_tracking');
+    expect(enLaMira(real)).toBe(true);
   });
 });

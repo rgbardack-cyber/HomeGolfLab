@@ -4,6 +4,7 @@ import { useStore, todayISO, type Session } from '@/store';
 import { computeStats, levelFor, totalXp } from '@/lib/badges';
 import { Card } from '@/components/ui';
 import { FOCUS_ONLY } from '@/lib/focus';
+import { SWING_ONLY } from '@/lib/features';
 import { fmtDate, t, td, useT } from '@/i18n';
 
 const TYPE_ICON = { swing: Activity, homelab: FlaskConical, tracking: Target } as const;
@@ -28,8 +29,8 @@ export default function Home() {
 
   const tools = [
     { to: '/swing', icon: Activity, title: t('home.type.swing'), text: mode === 'casa' ? t('home.swingTextCasa') : t(FOCUS_ONLY ? 'focus.homeRange' : 'home.swingTextCancha'), show: true },
-    { to: '/homelab', icon: FlaskConical, title: t('home.type.homelab'), text: t('home.homelabText'), show: mode === 'casa' },
-    { to: '/tracking', icon: Target, title: t('home.type.tracking'), text: mode === 'casa' ? t('home.trackingTextCasa') : t('home.trackingTextCancha'), show: true },
+    { to: '/homelab', icon: FlaskConical, title: t('home.type.homelab'), text: t('home.homelabText'), show: !SWING_ONLY && mode === 'casa' },
+    { to: '/tracking', icon: Target, title: t('home.type.tracking'), text: mode === 'casa' ? t('home.trackingTextCasa') : t('home.trackingTextCancha'), show: !SWING_ONLY },
   ].filter((t) => t.show);
 
   return (
@@ -66,7 +67,7 @@ export default function Home() {
             <ArrowRight className="w-5 h-5 text-muted-foreground shrink-0" />
           </Link>
         ))}
-        {mode === 'cancha' && <p className="text-xs text-muted-foreground px-1">{t('home.homelabOnly')}</p>}
+        {!SWING_ONLY && mode === 'cancha' && <p className="text-xs text-muted-foreground px-1">{t('home.homelabOnly')}</p>}
       </section>
 
       <section className="space-y-3">

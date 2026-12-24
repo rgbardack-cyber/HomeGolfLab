@@ -6,6 +6,7 @@ import type { Area } from './index';
 export const focus: Area = {
   es: {
     'focus.homeRange': 'Graba tu swing en el range y mide tu tempo o tu inclinación.',
+    'focus.perfilSubtitle': 'Tus datos',
     'focus.tiltTitle': "Inclinación del tronco",
     'focus.tiltAddress': "Al inicio",
     'focus.tiltSpread': "Variación ({n} swings)",
@@ -25,6 +26,7 @@ export const focus: Area = {
   },
   en: {
     'focus.homeRange': 'Record your swing at the range and measure your tempo or trunk tilt.',
+    'focus.perfilSubtitle': 'Your data',
     'focus.tiltTitle': "Trunk tilt",
     'focus.tiltAddress': "At address",
     'focus.tiltSpread': "Variation ({n} swings)",
@@ -44,6 +46,7 @@ export const focus: Area = {
   },
   pt: {
     'focus.homeRange': 'Grava o teu swing no range e mede o teu tempo ou a tua inclinação.',
+    'focus.perfilSubtitle': 'Os teus dados',
     'focus.tiltTitle': "Inclinação do tronco",
     'focus.tiltAddress': "No início",
     'focus.tiltSpread': "Variação ({n} swings)",
@@ -63,6 +66,7 @@ export const focus: Area = {
   },
   de: {
     'focus.homeRange': 'Filme deinen Schwung auf der Range und miss Tempo oder Rumpfneigung.',
+    'focus.perfilSubtitle': 'Deine Daten',
     'focus.tiltTitle': "Rumpfneigung",
     'focus.tiltAddress': "Beim Ansprechen",
     'focus.tiltSpread': "Schwankung ({n} Schwünge)",
@@ -82,6 +86,7 @@ export const focus: Area = {
   },
   fr: {
     'focus.homeRange': 'Filme ton swing au practice et mesure ton tempo ou ton inclinaison.',
+    'focus.perfilSubtitle': 'Tes données',
     'focus.tiltTitle': "Inclinaison du buste",
     'focus.tiltAddress': "À l’adresse",
     'focus.tiltSpread': "Variation ({n} swings)",
@@ -101,6 +106,7 @@ export const focus: Area = {
   },
   it: {
     'focus.homeRange': 'Riprendi il tuo swing in campo pratica e misura tempo o inclinazione.',
+    'focus.perfilSubtitle': 'I tuoi dati',
     'focus.tiltTitle': "Inclinazione del busto",
     'focus.tiltAddress': "All’address",
     'focus.tiltSpread': "Variazione ({n} swing)",
@@ -120,6 +126,7 @@ export const focus: Area = {
   },
   ja: {
     'focus.homeRange': '練習場でスイングを撮影して、テンポや上体の傾きを測りましょう。',
+    'focus.perfilSubtitle': 'あなたのデータ',
     'focus.tiltTitle': "上体の傾き",
     'focus.tiltAddress': "アドレス時",
     'focus.tiltSpread': "ばらつき（{n}スイング）",
@@ -139,6 +146,7 @@ export const focus: Area = {
   },
   ko: {
     'focus.homeRange': '연습장에서 스윙을 촬영해 템포나 상체 기울기를 측정하세요.',
+    'focus.perfilSubtitle': '내 데이터',
     'focus.tiltTitle': "상체 기울기",
     'focus.tiltAddress': "어드레스",
     'focus.tiltSpread': "편차 ({n}회 스윙)",
@@ -158,6 +166,7 @@ export const focus: Area = {
   },
   sv: {
     'focus.homeRange': 'Filma din sving på rangen och mät tempo eller bållutning.',
+    'focus.perfilSubtitle': 'Dina data',
     'focus.tiltTitle': "Bålens lutning",
     'focus.tiltAddress': "Vid uppställning",
     'focus.tiltSpread': "Variation ({n} svingar)",
@@ -177,6 +186,7 @@ export const focus: Area = {
   },
   nl: {
     'focus.homeRange': 'Film je swing op de range en meet je tempo of romphoek.',
+    'focus.perfilSubtitle': 'Jouw gegevens',
     'focus.tiltTitle': "Romphoek",
     'focus.tiltAddress': "Bij het adresseren",
     'focus.tiltSpread': "Variatie ({n} swings)",

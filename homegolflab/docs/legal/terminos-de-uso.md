@@ -10,16 +10,12 @@ HomeGolf LAB la ofrece [nombre legal, domicilio, correo]. Para usarla necesitas 
 ## 2. Qué es la app y qué no es
 Es una herramienta de práctica. Las medidas del swing, las notas y los consejos son **estimaciones** a partir de video de un teléfono: no son un diagnóstico, no reemplazan a un instructor y no garantizan resultados. Los números que muestra la app son los que mide; lo que no mide no se afirma. Las medidas salen de video 2D de tu teléfono y parte de las referencias viene de estudios con otra forma de medir (incluida captura 3D): no son 100 % exactas. [BORRADOR 24 dic 2026: lo revisa el abogado.]
 
-## 3. Home Lab: aviso de seguridad y límite de responsabilidad
-**Aviso completo** (el mismo que la app muestra una vez antes de la primera sesión; en cada espacio nuevo sale un recordatorio corto):
-
-- Tú eres responsable de medir tu espacio. Las medidas de la app son una guía, no una garantía.
-- Despeja el área: quita objetos frágiles, muebles, lámparas, ventiladores y a las personas y mascotas que estén cerca.
-- Haz un swing de prueba muy lento, sin bola, para comprobar que el palo no toca el techo ni nada alrededor.
-- Para chipear, recomendamos bolas de foam o una red. Tú decides cómo practicar y eres responsable de que sea seguro.
+## 3. Seguridad al practicar y límite de responsabilidad
+- Antes de hacer un swing, despeja el área y aleja a las personas, mascotas y objetos frágiles.
+- Si practicas bajo techo, haz primero un swing muy lento para comprobar que el palo no toca el techo ni nada alrededor.
 - Si algo no se siente seguro, no hagas el ejercicio.
 
-**Límite de responsabilidad [el abogado define el alcance válido en Costa Rica y lo que no se puede excluir]:** HomeGolf LAB no se hace responsable de daños a personas, mascotas, objetos o a tu casa que resulten de practicar, de medir mal tu espacio o de no seguir este aviso, hasta donde la ley lo permita. Esto no limita derechos que la ley no permite limitar. Aceptar el aviso queda guardado con la fecha y la versión del texto.
+**Límite de responsabilidad [el abogado define el alcance válido en Costa Rica y lo que no se puede excluir]:** HomeGolf LAB no se hace responsable de daños a personas, mascotas u objetos que resulten de practicar sin seguir este aviso, hasta donde la ley lo permita. Esto no limita derechos que la ley no permite limitar. [BORRADOR 24 dic 2026: se quitó la parte de Home Lab, que no sale en la versión 1; lo revisa el abogado.]
 
 ## 4. Tus videos y datos
 Los videos se analizan en tu dispositivo y hoy no los guardamos. Cómo tratamos tus datos está en la **política de privacidad**. 
