@@ -111,4 +111,9 @@ export const EARLY_ADOPTER_PRICE_USD = 119.99;
  */
 export const PAID_APP: boolean = true;
 export const APP_PRICE_USD = 9.99;
+/**
+ * IA (coach del swing y escaneo del Home Lab). APAGADA en la versión 1: no hay servidor, y así la app no manda fotos a
+ * ningún lado ni hay clave de API que robar o gastar. No encender sin identidad firmada y recibos verificados.
+ */
+export const AI_ENABLED: boolean = false;
 export const hasAll = (p: { premium: boolean }): boolean => PAID_APP || p.premium;

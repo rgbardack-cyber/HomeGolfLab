@@ -7,8 +7,8 @@
     "dev": "vite --host",
     "dev:phone": "vite --host --mode phone --port 5443 --strictPort",
     "server": "node --env-file-if-exists=.env server/index.ts",
-    "build": "tsc --noEmit && vite build",
-    "build:static": "tsc --noEmit && vite build --mode static",
+    "build": "tsc --noEmit && vite build && node scripts/revisar-claves.mjs",
+    "build:static": "tsc --noEmit && vite build --mode static && node scripts/revisar-claves.mjs dist-static",
     "preview": "vite preview --host",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"

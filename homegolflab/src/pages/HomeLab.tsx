@@ -4,6 +4,7 @@ import { useStore, todayISO, useUnit } from '@/store';
 import { fmtDist, inputValue, parseToMeters, UNIT_SHORT } from '@/lib/units';
 import { buildPlan, GEAR_LABEL, planNote, zones, type Floor, type Gear, type PlanDrill, type Space } from '@/lib/homelab';
 import { fileToImages, scanInfo, scanSpace, scanToSpace, ScanError, type ScanInfo, type ScanResult } from '@/lib/scan';
+import { AI_ENABLED } from '@/lib/plans';
 import { Button, Card, Notice, PageHeader } from '@/components/ui';
 import { HOMELAB_NOTICE_ITEMS, HOMELAB_QUICK_ITEMS, noticeAccepted, quickNoticeVisible } from '@/lib/homelabNotice';
 import { fmtDate, t, td, useT } from '@/i18n';
@@ -301,6 +302,11 @@ function ScanFlow({ current, onSave, onCancel }: { current: Space | null; onSave
       setStage('pick');
     }
   };
+
+  // Sin IA no hay escaneo: se va directo a las medidas a mano.
+  if (!AI_ENABLED) {
+    return <SpaceForm initial={manualInit} onSave={(s) => onSave(s, null)} onCancel={onCancel} />;
+  }
 
   if (stage === 'manual') {
     return <SpaceForm initial={manualInit} onSave={(s) => onSave(s, result ? scanInfo(result) : null)} onCancel={() => setStage(result ? 'review' : 'pick')} />;

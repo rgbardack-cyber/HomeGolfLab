@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { hasAll } from '@/lib/plans';
+import { hasAll, AI_ENABLED } from '@/lib/plans';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Activity, ArrowLeft, Camera, CheckCircle2, Loader2, RefreshCw, Square, Upload, Video, AlertTriangle, Wrench, Sparkles } from 'lucide-react';
 import { FREE, swingUploadsToday, useStore } from '@/store';
@@ -389,7 +389,7 @@ export function SwingResultView({ r, shots }: { r: SwingResult; shots?: Shot[] }
         </Card>
       )}
 
-      {shots && shots.some((sh) => sh.clean) && <AiCoachCard r={r} shots={shots} />}
+      {AI_ENABLED && shots && shots.some((sh) => sh.clean) && <AiCoachCard r={r} shots={shots} />}
 
       <div className="space-y-2">
         {r.feedback.map((f) => {
