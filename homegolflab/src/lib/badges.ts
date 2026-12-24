@@ -6,6 +6,7 @@ export interface SessionLite {
   type: 'swing' | 'homelab' | 'tracking';
   mode: 'casa' | 'cancha';
   date: string;            // YYYY-MM-DD
+  batchId?: string;        // swings guardados juntos (una tanda): cuentan como UNA sesión
   score?: number;          // swing: 0–100
   tempoRatio?: number;
   shots?: number;          // tracking: tiros de la sesión
@@ -43,16 +44,18 @@ export function computeStats(sessions: SessionLite[], todayISO: string): Stats {
   const improved = swings.length >= 6 && avg(swings.slice(-3)) >= avg(swings.slice(0, 3)) + 5;
   const tracking = sessions.filter((s) => s.type === 'tracking' && !s.flightOnly);
 
+  const tandas = [...new Map(sessions.map((s) => [s.batchId ?? s, s])).values()];
+
   return {
-    total: sessions.length,
-    swing: sessions.filter((s) => s.type === 'swing').length,
+    total: tandas.length,
+    swing: tandas.filter((s) => s.type === 'swing').length,
     homelab: sessions.filter((s) => s.type === 'homelab').length,
     tracking: tracking.length,
     shots: tracking.reduce((s, x) => s + (x.shots ?? 0), 0),
     streak, bestStreak: best,
     modes: new Set(sessions.map((s) => s.mode)).size,
     bestScore: Math.max(0, ...swings.map((s) => s.score ?? 0)),
-    live: sessions.filter((s) => s.live).length,
+    live: tandas.filter((s) => s.live).length,
     idealTempo: swings.filter((s) => s.tempoRatio != null && s.tempoRatio >= 2.6 && s.tempoRatio <= 3.4).length,
     bestOnLine: Math.max(0, ...tracking.map((s) => s.onLineStreak ?? 0)),
     bestConsistency: Math.max(0, ...tracking.filter((s) => (s.shots ?? 0) >= 5).map((s) => s.consistency ?? 0)),

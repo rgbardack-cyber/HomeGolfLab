@@ -8,7 +8,8 @@ import { useT } from '@/i18n';
 export function FocusResult({ r }: { r: SwingResult }) {
   const { t } = useT();
   const sessions = useStore((s) => s.sessions);
-  const spread = r.view === 'atras' ? tiltSpread(sessions) : null;
+  const current = sessions.find((s) => s.swing === r);
+  const spread = r.view === 'atras' && current ? tiltSpread(sessions, current) : null;
   return (
     <Card className="!p-4 space-y-3">
       {r.view === 'atras' ? (

@@ -108,3 +108,5 @@ El repo vive en iCloud Drive, y iCloud a veces renombra un archivo recién edita
 Lo que se puede decir en público sobre la app está en `../marketing/BRAND.md`. Si un cambio aquí altera una función, una medida, un límite de la versión gratuita, un precio o el estado de publicación, actualiza ese archivo en el mismo commit.
 
 **Versión 1 solo swing** (Ryan, 24 dic 2026): Home Lab y Ball Tracking están escondidos con `SWING_ONLY` en `src/lib/features.ts` (menú, Inicio, rutas, medallas, niveles y términos). El código se conserva.
+
+**Tandas** (24 dic 2026): se guarda cada swing (en vivo y en videos con varios), con un `batchId` común; la variación de la inclinación solo compara la misma tanda (o mismo día y palo en videos sueltos). Una tanda cuenta como una sesión para medallas.
