@@ -716,14 +716,32 @@ function UploadAnalyzer({ view }: { view: ViewChoice }) {
         if (typeof c !== 'string') { r = c; frames = sampled.coarse.frames; if (dbg) dbg.usedCoarse = true; }
       }
       if (dbg) Object.assign(dbg, { result: r, analysisFrames: frames });
-      if (typeof r === 'string') { setError(swingErrorText(r)); if (dbg) dbg.errorText = swingErrorText(r); }
+      // Video con varios swings: se leen y se guardan TODOS (con la revisión de video, que deja elegir uno, se guarda solo ese).
+      const others: SwingResult[] = [];
+      if (!flags.videoReview && sampled.coarse && sampled.swings > 1) {
+        for (const w of swingWindows(sampled.coarse.frames, { aspect }, 20).slice(0, -1)) {
+          const part = await sampleRange(v, pose, w.from, Math.min(dur * 1000, w.to));
+          const o = analyzeSwing(part.frames, { lefty: profile.lefty, view, aspect, sampled: part.sampled });
+          if (typeof o !== 'string') others.push(o);
+        }
+      }
+      const batchId = others.length ? crypto.randomUUID() : undefined;
+      const save = (x: SwingResult) => addSession({ type: 'swing', score: x.score, tempoRatio: x.metrics.tempoRatio, swing: x, club: currentClub ?? undefined, ...(batchId ? { batchId } : {}) });
+      if (typeof r === 'string' && others.length) {
+        // El último no se pudo leer (p. ej. quedó cortado): los demás no se pierden.
+        others.forEach(save);
+        savedRef.current = true; setAnalyzed(true);
+        setResult(others[others.length - 1]);
+        setWarn(t('focus.batchSaved', { n: others.length }));
+      }
+      else if (typeof r === 'string') { setError(swingErrorText(r)); if (dbg) dbg.errorText = swingErrorText(r); }
       else {
         const start = frames.find((x) => x.t === r.times?.address);
         if (start) {
           const fr = framingCheck(start.lm);
           if (dbg) Object.assign(dbg, { framing: fr, framingFrame: start });
           // Con varios swings se analiza el último (el de la bola suele ser el último): se dice, para que no parezca un error.
-          const several = sampled.swings > 1 ? t('sw2.severalSeen', { n: sampled.swings }) : '';
+          const several = others.length ? `${t('focus.batchSaved', { n: others.length + 1 })} ` : sampled.swings > 1 ? t('sw2.severalSeen', { n: sampled.swings }) : '';
           if (several || !fr.ok) {
             setWarn(several + (fr.ok ? '' : `Encuadre mejorable. ${fr.hint}. Algunas medidas pueden salir menos precisas.`));
             if (dbg) Object.assign(dbg, { warnText: several + (fr.ok ? '' : `Encuadre mejorable. ${fr.hint}.`), swings: sampled.swings });
@@ -757,7 +775,8 @@ function UploadAnalyzer({ view }: { view: ViewChoice }) {
             } else setChoices([]);
           } catch { setChoices([]); }
         }
-        const sess = addSession({ type: 'swing', score: r.score, tempoRatio: r.metrics.tempoRatio, swing: r, club: currentClub ?? undefined });
+        others.forEach(save);
+        const sess = save(r);
         savedRef.current = true; setAnalyzed(true);
         // F3.1: con la revisión de video encendida se guarda el video y la pista de postura (sin cambiar el análisis).
         if (flags.videoReview && fileRef.current) {
@@ -911,7 +930,7 @@ function UploadAnalyzer({ view }: { view: ViewChoice }) {
 /* ───────────────────────── En vivo (Premium) ───────────────────────── */
 
 function LiveAnalyzer({ view }: { view: ViewChoice }) {
-  const { profile, addSession } = useStore();
+  const { profile, addSession, currentClub } = useStore();
   // El bucle de la cámara vive fuera del render: lee la vista elegida desde una referencia.
   const viewRef = useRef(view);
   viewRef.current = view;
@@ -1060,11 +1079,11 @@ function LiveAnalyzer({ view }: { view: ViewChoice }) {
   const finish = async () => {
     stop();
     // Idempotente: vacía la lista, así un doble toque no guarda dos veces (#18).
-    const payload = drainLiveSwings(swingsRef);
+    const payloads = drainLiveSwings(swingsRef);
     const segs = segsRef.current; segsRef.current = [];
     let liveClips: string[] = [];
     const liveSound: BallSound[] = [];
-    if (payload && segs.length) {
+    if (payloads.length && segs.length) {
       // F10.4: se cortan los swings (±2 s) de cada grabación, se guardan y la grabación completa se descarta.
       try {
         const store = await getMediaStore();
@@ -1081,7 +1100,8 @@ function LiveAnalyzer({ view }: { view: ViewChoice }) {
         }
       } catch { liveClips = []; }
     }
-    if (payload) addSession({ ...payload, ...(liveClips.length ? { liveClips } : {}), ...(liveSound.length ? { liveSound } : {}) });
+    // Se guarda CADA swing de la tanda; los recortes de video van con el más reciente.
+    payloads.forEach((p, i) => addSession({ ...p, club: currentClub ?? undefined, ...(i === payloads.length - 1 ? { ...(liveClips.length ? { liveClips } : {}), ...(liveSound.length ? { liveSound } : {}) } : {}) }));
     setClipIds(liveClips); setClipSound(liveSound);
   };
 
@@ -1151,7 +1171,7 @@ function LiveAnalyzer({ view }: { view: ViewChoice }) {
       {clipIds.length > 0 && !on && <LiveClips ids={clipIds} sound={clipSound} />}
       {!on && !interrupted && swings.length > 0 && (
         <>
-          <Notice tone="ok">{t('sw2.liveSaved', { count: nSwings(swings.length) })}</Notice>
+          <Notice tone="ok">{FOCUS_ONLY ? t('focus.batchSaved', { n: swings.length }) : t('sw2.liveSaved', { count: nSwings(swings.length) })}</Notice>
           <SwingResultView r={FOCUS_ONLY ? swings[0] : swings.reduce((a, b) => (b.score > a.score ? b : a))} />
         </>
       )}

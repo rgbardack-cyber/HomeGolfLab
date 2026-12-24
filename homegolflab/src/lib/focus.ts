@@ -19,16 +19,19 @@ export const badgeVisible = (id: string): boolean =>
  */
 export const REF = { backswingSec: 0.8, downswingSec: 0.29, addressDeg: 33 } as const;
 
-/** Swings desde atrás necesarios para hablar de repetición, y cuántos se miran. */
-export const MIN_REPEAT = 3, MAX_REPEAT = 5;
+/** Swings desde atrás necesarios para hablar de repetición. */
+export const MIN_REPEAT = 3;
 
-/** Desviación estándar de la inclinación al inicio en los últimos swings desde atrás (más reciente primero). */
-export function tiltSpread(sessions: { swing?: SwingResult }[]): { n: number; sd: number } | null {
-  const xs: number[] = [];
-  for (const s of sessions) {
-    if (s.swing?.view === 'atras') xs.push(s.swing.metrics.spineAddressDeg);
-    if (xs.length === MAX_REPEAT) break;
-  }
+/** Lo que dice a qué tanda pertenece un swing guardado. */
+export interface TandaSwing { swing?: SwingResult; date?: string; club?: string; batchId?: string }
+
+/**
+ * Desviación estándar de la inclinación al inicio en la MISMA tanda que `current`, solo swings desde atrás. Tanda: los
+ * swings guardados juntos (`batchId`, en vivo o un video con varios) o, en videos subidos uno por uno, mismo día y palo.
+ */
+export function tiltSpread(sessions: TandaSwing[], current: TandaSwing): { n: number; sd: number } | null {
+  const same = (s: TandaSwing) => (current.batchId ? s.batchId === current.batchId : !s.batchId && s.date === current.date && s.club === current.club);
+  const xs = sessions.filter((s) => same(s) && s.swing?.view === 'atras').map((s) => s.swing!.metrics.spineAddressDeg);
   if (xs.length < MIN_REPEAT) return null;
   const mean = xs.reduce((a, b) => a + b, 0) / xs.length;
   const sd = Math.sqrt(xs.reduce((a, b) => a + (b - mean) ** 2, 0) / (xs.length - 1));

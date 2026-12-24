@@ -188,7 +188,7 @@ export const FREE = { swingUploadsPerDay: 1 };
 
 export function swingUploadsToday(sessions: Session[]) {
   const t = todayISO();
-  return sessions.filter((s) => s.type === 'swing' && !s.live && s.date === t).length;
+  return new Set(sessions.filter((s) => s.type === 'swing' && !s.live && s.date === t).map((s) => s.batchId ?? s.id)).size;
 }
 
 /** Unidad de distancia elegida (yardas si nunca se eligió o el dato es viejo o inválido). */
