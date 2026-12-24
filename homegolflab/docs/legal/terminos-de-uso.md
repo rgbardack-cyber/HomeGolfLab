@@ -2,7 +2,7 @@ BORRADOR: requiere revisión de un abogado en Costa Rica antes de publicarse.
 
 # Términos de uso de HomeGolf LAB
 
-Versión de trabajo 1, 23 nov 2026. Los textos entre [CORCHETES] son datos o decisiones que faltan.
+Versión de trabajo 2, 24 dic 2026. Los textos entre [CORCHETES] son datos o decisiones que faltan.
 
 ## 1. Quién ofrece la app y quién puede usarla
 HomeGolf LAB la ofrece [nombre legal, domicilio, correo]. Para usarla necesitas tener al menos [13] años [PROPUESTA; el abogado confirma la edad]. Si eres menor de [18], necesitas el permiso de tu madre, padre o tutor para hacer compras.
@@ -36,7 +36,16 @@ Los reembolsos e impuestos los gestiona la tienda según sus reglas.
 La app no pide crear una cuenta. La aceptación de estos términos se guarda en tu teléfono.
 
 ## 8. Reglas de uso
-No uses la app para algo ilegal, para dañar a otros, ni intentes copiar el código, saltar los límites o acceder a lo que no te corresponde. No subas videos de otras personas sin su permiso.
+HomeGolf LAB es para practicar golf, de forma personal y respetando la ley. Al usar la app aceptas que **no está permitido**:
+
+- **Acceso no autorizado:** acceder o intentar acceder a sistemas, servidores, cuentas o datos de HomeGolf LAB o de terceros, o probar o vulnerar sus medidas de seguridad sin permiso por escrito.
+- **Copia y modificación:** copiar, modificar, descompilar, hacer ingeniería inversa, revender o redistribuir la app o partes de ella, salvo en lo que la ley permita expresamente.
+- **Extracción de claves o datos:** extraer claves, credenciales, modelos, código o datos de la app, a mano o con herramientas automáticas.
+- **Evasión del pago:** saltarse o alterar el pago o la licencia de la tienda, o compartir copias no autorizadas.
+- **Interferencia:** introducir código dañino o alterar el funcionamiento de la app.
+- **Datos de otras personas:** grabar o usar videos de otra persona sin su permiso.
+
+Si incumples estas reglas, podemos terminar tu permiso para usar la app y tomar las acciones que la ley permita. [BORRADOR 24 dic 2026: lo revisa el abogado.]
 
 ## 9. Cambios, cierre y ley aplicable
 Podemos cambiar estos términos; si el cambio es importante, te avisamos y puedes dejar de usar la app. [Ley aplicable y tribunal: Costa Rica; el abogado confirma, y qué pasa con consumidores de otros países.]

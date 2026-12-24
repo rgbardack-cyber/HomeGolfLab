@@ -65,6 +65,8 @@ Para Ryan. Fecha: 23 nov 2026. Esto no es asesoría legal: es la lista de lo que
 34. **Compra de Premium (24 nov 2026):** la app ya muestra una pantalla de opciones de Premium con el pase Early Adopter (119,99 USD, pago único, primeros 1.000), pero el botón dice «Disponible pronto» y no cobra. ¿Hay algo que declarar en esa pantalla antes de activar los cobros (precio final con impuestos, reembolsos, qué significa «de por vida»)? ¿Mostrar el precio antes de poder comprarlo tiene algún requisito en Costa Rica o en las tiendas?
 35. **Pase «de por vida» sin IA (R19, 24 nov 2026):** la versión 1 sale sin coach con IA, sin escaneo con fotos y sin servidor. ¿Qué significa «de por vida» cuando el pase ya no incluye un servicio con costo variable? ¿Hay que definir una duración (la vida de la app, un número de años) y qué pasa si se descontinúa? Si la beta cambia lo que incluye el pase después de venderlo, ¿qué obligaciones hay con quien ya compró? (Los términos de uso borrador todavía mencionan el coach y la cuota de tokens: hay que reescribirlos.)
 
+36. **Reglas de uso (sección 8 de los términos, 24 dic 2026):** se reescribieron para nombrar conductas concretas (acceso no autorizado, copia e ingeniería inversa, extracción de claves o datos, evasión del pago, interferencia, videos de otras personas). ¿Son válidas en Costa Rica? ¿Qué excepciones hay que respetar en la ingeniería inversa? ¿Se puede terminar el permiso de uso de una app ya pagada sin reembolso?
+
 ## 3. Qué ya está en el código (para que el abogado lo vea)
 
 - `src/lib/homelabNotice.ts`: texto del aviso de seguridad del Home Lab y la versión aceptada.
