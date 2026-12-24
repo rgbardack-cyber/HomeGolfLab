@@ -10,7 +10,7 @@ export function FocusResult({ r }: { r: SwingResult }) {
   const sessions = useStore((s) => s.sessions);
   const spread = r.view === 'atras' ? tiltSpread(sessions) : null;
   return (
-    <Card className="!p-4 space-y-3" >
+    <Card className="!p-4 space-y-3">
       {r.view === 'atras' ? (
         <>
           <h3 className="font-semibold text-sm">{t('focus.tiltTitle')}</h3>
@@ -34,7 +34,6 @@ export function FocusResult({ r }: { r: SwingResult }) {
           <p className="text-sm text-muted-foreground">{t('focus.tempoOther')}</p>
         </>
       )}
-      <p className="text-xs text-muted-foreground border-t border-border pt-2">{t('focus.disclaimer')}</p>
     </Card>
   );
 }

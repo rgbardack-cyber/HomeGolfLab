@@ -1,6 +1,5 @@
 /**
  * Área «focus»: resultado del swing con solo tempo e inclinación (lib/focus.ts). Borrador de IA en los otros idiomas, sin revisión nativa.
- * El aviso `focus.disclaimer` está pendiente de revisión del abogado.
  */
 import type { Area } from './index';
 
@@ -19,7 +18,6 @@ export const focus: Area = {
     'focus.ratio': "Proporción",
     'focus.tempoRef': "Referencia orientativa: en un estudio pequeño, golfistas de hándicap 0 tardaban {back} s en subir y {down} s en bajar con un hierro.",
     'focus.tempoOther': "Para ver tu inclinación, graba desde atrás.",
-    'focus.disclaimer': "Medidas estimadas a partir de video 2D de tu teléfono. Parte de las referencias viene de estudios con otra forma de medir. No son 100% exactas y no reemplazan a un profesor de golf.",
     'focus.liveTilt': "Inclinación {deg}°",
     'focus.liveTempo': "Subida {back} s · bajada {down} s",
     'focus.liveSaved': "Swing {n} listo",
@@ -39,7 +37,6 @@ export const focus: Area = {
     'focus.ratio': "Ratio",
     'focus.tempoRef': "Rough reference: in a small study, 0-handicap golfers took {back} s up and {down} s down with an iron.",
     'focus.tempoOther': "To see your tilt, record from behind.",
-    'focus.disclaimer': "Measurements estimated from 2D video on your phone. Some references come from studies that measured differently. They are not 100% accurate and do not replace a golf coach.",
     'focus.liveTilt': "Tilt {deg}°",
     'focus.liveTempo': "Back {back} s · down {down} s",
     'focus.liveSaved': "Swing {n} ready",
@@ -59,7 +56,6 @@ export const focus: Area = {
     'focus.ratio': "Proporção",
     'focus.tempoRef': "Referência indicativa: num estudo pequeno, golfistas de handicap 0 demoravam {back} s a subir e {down} s a descer com um ferro.",
     'focus.tempoOther': "Para veres a tua inclinação, grava por trás.",
-    'focus.disclaimer': "Medidas estimadas a partir de vídeo 2D do teu telemóvel. Parte das referências vem de estudos com outra forma de medir. Não são 100% exatas e não substituem um professor de golfe.",
     'focus.liveTilt': "Inclinação {deg}°",
     'focus.liveTempo': "Subida {back} s · descida {down} s",
     'focus.liveSaved': "Swing {n} pronto",
@@ -79,7 +75,6 @@ export const focus: Area = {
     'focus.ratio': "Verhältnis",
     'focus.tempoRef': "Grober Richtwert: In einer kleinen Studie brauchten Golfer mit Handicap 0 mit einem Eisen {back} s nach oben und {down} s nach unten.",
     'focus.tempoOther': "Um deine Neigung zu sehen, filme von hinten.",
-    'focus.disclaimer': "Aus 2D-Video deines Handys geschätzte Werte. Einige Richtwerte stammen aus Studien mit anderer Messmethode. Sie sind nicht 100 % genau und ersetzen keinen Golflehrer.",
     'focus.liveTilt': "Neigung {deg}°",
     'focus.liveTempo': "Rückschwung {back} s · Abschwung {down} s",
     'focus.liveSaved': "Schwung {n} fertig",
@@ -99,7 +94,6 @@ export const focus: Area = {
     'focus.ratio': "Rapport",
     'focus.tempoRef': "Repère indicatif : dans une petite étude, des golfeurs de handicap 0 mettaient {back} s à monter et {down} s à descendre avec un fer.",
     'focus.tempoOther': "Pour voir ton inclinaison, filme de derrière.",
-    'focus.disclaimer': "Mesures estimées à partir d’une vidéo 2D de ton téléphone. Certains repères viennent d’études qui mesuraient autrement. Elles ne sont pas exactes à 100 % et ne remplacent pas un professeur de golf.",
     'focus.liveTilt': "Inclinaison {deg}°",
     'focus.liveTempo': "Montée {back} s · descente {down} s",
     'focus.liveSaved': "Swing {n} prêt",
@@ -119,7 +113,6 @@ export const focus: Area = {
     'focus.ratio': "Rapporto",
     'focus.tempoRef': "Riferimento indicativo: in un piccolo studio, golfisti con handicap 0 impiegavano {back} s a salire e {down} s a scendere con un ferro.",
     'focus.tempoOther': "Per vedere la tua inclinazione, riprenditi da dietro.",
-    'focus.disclaimer': "Misure stimate da un video 2D del tuo telefono. Alcuni riferimenti vengono da studi che misuravano in modo diverso. Non sono precise al 100% e non sostituiscono un maestro di golf.",
     'focus.liveTilt': "Inclinazione {deg}°",
     'focus.liveTempo': "Salita {back} s · discesa {down} s",
     'focus.liveSaved': "Swing {n} pronto",
@@ -139,7 +132,6 @@ export const focus: Area = {
     'focus.ratio': "比率",
     'focus.tempoRef': "目安：小規模な研究では、ハンディ0のゴルファーはアイアンで上げ{back}秒、下ろし{down}秒でした。",
     'focus.tempoOther': "傾きを見るには後方から撮影してください。",
-    'focus.disclaimer': "スマートフォンの2D映像からの推定値です。参考値の一部は測定方法の異なる研究によるものです。100%正確ではなく、ゴルフコーチの代わりにはなりません。",
     'focus.liveTilt': "傾き {deg}°",
     'focus.liveTempo': "上げ {back}秒 · 下ろし {down}秒",
     'focus.liveSaved': "スイング{n} 完了",
@@ -159,7 +151,6 @@ export const focus: Area = {
     'focus.ratio': "비율",
     'focus.tempoRef': "참고치: 소규모 연구에서 핸디캡 0 골퍼는 아이언으로 올리는 데 {back}초, 내리는 데 {down}초가 걸렸습니다.",
     'focus.tempoOther': "기울기를 보려면 뒤에서 촬영하세요.",
-    'focus.disclaimer': "휴대폰의 2D 영상으로 추정한 값입니다. 일부 참고치는 측정 방식이 다른 연구에서 가져왔습니다. 100% 정확하지 않으며 골프 코치를 대신하지 않습니다.",
     'focus.liveTilt': "기울기 {deg}°",
     'focus.liveTempo': "백스윙 {back}초 · 다운스윙 {down}초",
     'focus.liveSaved': "스윙 {n} 완료",
@@ -179,7 +170,6 @@ export const focus: Area = {
     'focus.ratio': "Förhållande",
     'focus.tempoRef': "Ungefärligt riktvärde: i en liten studie tog golfare med handicap 0 {back} s upp och {down} s ner med en järnklubba.",
     'focus.tempoOther': "Filma bakifrån för att se din lutning.",
-    'focus.disclaimer': "Mått uppskattade från 2D-video i din telefon. Vissa riktvärden kommer från studier som mätte på annat sätt. De är inte 100 % exakta och ersätter inte en golftränare.",
     'focus.liveTilt': "Lutning {deg}°",
     'focus.liveTempo': "Upp {back} s · ner {down} s",
     'focus.liveSaved': "Sving {n} klar",
@@ -199,7 +189,6 @@ export const focus: Area = {
     'focus.ratio': "Verhouding",
     'focus.tempoRef': "Ruwe richtwaarde: in een kleine studie deden golfers met handicap 0 er met een ijzer {back} s over omhoog en {down} s omlaag.",
     'focus.tempoOther': "Film van achteren om je romphoek te zien.",
-    'focus.disclaimer': "Metingen geschat uit 2D-video van je telefoon. Sommige richtwaarden komen uit studies die anders maten. Ze zijn niet 100% nauwkeurig en vervangen geen golfleraar.",
     'focus.liveTilt': "Romphoek {deg}°",
     'focus.liveTempo': "Omhoog {back} s · omlaag {down} s",
     'focus.liveSaved': "Swing {n} klaar",
