@@ -1,5 +1,6 @@
 /** Medallas: de cumplimiento (constancia) y de mérito (resultados). */
 import { badgeVisible } from './focus';
+import { SWING_ONLY } from './features';
 
 export interface SessionLite {
   type: 'swing' | 'homelab' | 'tracking';
@@ -90,7 +91,7 @@ export function newBadges(stats: Stats, earned: string[]): string[] {
   return BADGES.filter((b) => badgeVisible(b.id) && !have.has(b.id) && b.test(stats)).map((b) => b.id);
 }
 
-export const LEVELS = [
+const ALL_LEVELS = [
   { level: 1, label: 'Principiante', minXp: 0 },
   { level: 2, label: 'Amateur', minXp: 200 },
   { level: 3, label: 'Aficionado', minXp: 600 },
@@ -98,6 +99,9 @@ export const LEVELS = [
   { level: 5, label: 'Profesional', minXp: 2500 },
   { level: 6, label: 'Tour Player', minXp: 5000 },
 ];
+/** Con solo swing hay menos medallas (2650 XP en total): los niveles se acercan para que se puedan alcanzar. */
+const SWING_ONLY_XP = [0, 150, 400, 800, 1500, 2400];
+export const LEVELS = SWING_ONLY ? ALL_LEVELS.map((l, i) => ({ ...l, minXp: SWING_ONLY_XP[i] })) : ALL_LEVELS;
 
 export function totalXp(earned: string[]) {
   const ids = new Set(earned); // un id cuenta una sola vez

@@ -9,6 +9,7 @@ import { useT, type Key } from '@/i18n';
 import { TermsGate } from '@/components/Terms';
 import { termsAccepted } from '@/lib/terms';
 import { PAID_APP } from '@/lib/plans';
+import { SWING_ONLY } from '@/lib/features';
 import { getMediaStore } from '@/lib/media/store';
 import Home from '@/pages/Home';
 import Swing from '@/pages/Swing';
@@ -26,6 +27,7 @@ const NAV: { to: string; key: Key; icon: typeof Activity }[] = [
   { to: '/tracking', key: 'nav.tracking', icon: Target },
   { to: '/logros', key: 'nav.logros', icon: Award },
 ];
+const SHOWN_NAV = SWING_ONLY ? NAV.filter((n) => n.to !== '/homelab' && n.to !== '/tracking') : NAV;
 
 function ModeSwitch() {
   const { t } = useT();
@@ -99,8 +101,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/swing" element={<Swing />} />
-          <Route path="/homelab" element={<HomeLab />} />
-          <Route path="/tracking" element={<Tracking />} />
+          {!SWING_ONLY && <Route path="/homelab" element={<HomeLab />} />}
+          {!SWING_ONLY && <Route path="/tracking" element={<Tracking />} />}
           <Route path="/logros" element={<Logros />} />
           <Route path="/perfil" element={<Perfil />} />
           <Route path="/comparar" element={<Comparar />} />
@@ -110,8 +112,8 @@ export default function App() {
       </main>
 
       <nav className="fixed bottom-0 inset-x-0 z-40 bg-card border-t border-border" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-        <div className="max-w-2xl mx-auto grid grid-cols-5">
-          {NAV.map(({ to, key, icon: Icon }) => (
+        <div className={`max-w-2xl mx-auto grid ${SWING_ONLY ? 'grid-cols-3' : 'grid-cols-5'}`}>
+          {SHOWN_NAV.map(({ to, key, icon: Icon }) => (
             <NavLink key={to} to={to} end className={({ isActive }) => `h-16 flex flex-col items-center justify-center gap-1 text-[11px] font-medium ${isActive ? 'text-primary' : 'text-muted-foreground'}`}>
               <Icon className="w-5 h-5" />
               {t(key)}

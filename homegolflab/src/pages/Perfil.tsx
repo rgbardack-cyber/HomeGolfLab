@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { SWING_ONLY } from '@/lib/features';
 import { PAID_APP } from '@/lib/plans';
 import { TermsText } from '@/components/Terms';
 import { Link } from 'react-router-dom';
@@ -28,7 +29,7 @@ export default function Perfil() {
 
   return (
     <div className="space-y-5">
-      <PageHeader icon={<User className="w-5 h-5" />} title={t('perfil.title')} subtitle={t('perfil.subtitle')} />
+      <PageHeader icon={<User className="w-5 h-5" />} title={t('perfil.title')} subtitle={t(SWING_ONLY ? 'focus.perfilSubtitle' : 'perfil.subtitle')} />
 
       <Card className="space-y-4">
         <label className="block"><span className="text-xs text-muted-foreground">{t('perfil.name')}</span>
@@ -45,15 +46,17 @@ export default function Perfil() {
             ))}
           </div>
         </div>
-        <div>
-          <p className="text-xs text-muted-foreground mb-1.5">{t('perfil.distancesIn')}</p>
-          <div className="grid grid-cols-2 gap-2" role="group" aria-label={t('perfil.unitGroup')}>
-            {(['yd', 'm'] as DistUnit[]).map((u) => (
-              <button key={u} aria-pressed={asUnit(profile.unit) === u} onClick={() => setProfile({ unit: u })} className={`h-11 rounded-xl border text-sm font-medium capitalize ${asUnit(profile.unit) === u ? 'border-primary bg-primary/10 text-primary' : 'border-border'}`}>{unitLabel(u)}</button>
-            ))}
+        {!SWING_ONLY && (
+          <div>
+            <p className="text-xs text-muted-foreground mb-1.5">{t('perfil.distancesIn')}</p>
+            <div className="grid grid-cols-2 gap-2" role="group" aria-label={t('perfil.unitGroup')}>
+              {(['yd', 'm'] as DistUnit[]).map((u) => (
+                <button key={u} aria-pressed={asUnit(profile.unit) === u} onClick={() => setProfile({ unit: u })} className={`h-11 rounded-xl border text-sm font-medium capitalize ${asUnit(profile.unit) === u ? 'border-primary bg-primary/10 text-primary' : 'border-border'}`}>{unitLabel(u)}</button>
+              ))}
+            </div>
+            <p className="text-[11px] text-muted-foreground mt-1">{t('perfil.unitNote')}</p>
           </div>
-          <p className="text-[11px] text-muted-foreground mt-1">{t('perfil.unitNote')}</p>
-        </div>
+        )}
       </Card>
 
       <Card className="space-y-2">

@@ -4,12 +4,14 @@
  * poner `FOCUS_ONLY` en false las vuelve a mostrar.
  */
 import type { SwingResult } from './swing';
+import { HIDDEN_FEATURE_BADGES, SWING_ONLY } from './features';
 
 export const FOCUS_ONLY: boolean = true;
 
 /** Medallas que dependen de la nota: con el enfoque activo no se muestran ni se otorgan. */
 export const SCORE_BADGES: readonly string[] = ['score_80', 'score_90', 'improved'];
-export const badgeVisible = (id: string): boolean => !FOCUS_ONLY || !SCORE_BADGES.includes(id);
+export const badgeVisible = (id: string): boolean =>
+  (!FOCUS_ONLY || !SCORE_BADGES.includes(id)) && (!SWING_ONLY || !HIDDEN_FEATURE_BADGES.includes(id));
 
 /**
  * Referencias ORIENTATIVAS: Keogh, Bradshaw, Hume y otros, ISBS 2007 (video 2D, hierro, 10 golfistas de
