@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { hasAll } from '@/lib/plans';
 import { Link } from 'react-router-dom';
 import { Camera, Clock, Crosshair, Loader2, PencilLine, Plus, Save, Square, Target, Trash2, Video } from 'lucide-react';
 import { useStore, useUnit } from '@/store';
@@ -26,7 +27,7 @@ export default function Tracking() {
   const d = dispersion(shots);
 
   // Gratis: 15 minutos de uso y luego 1 anuncio con recompensa para abrir otros 15 (D1). Premium: sin límite ni anuncios.
-  const premium = useStore((s) => s.profile.premium);
+  const premium = useStore((s) => hasAll(s.profile));
   const usedSec = useStore((s) => s.trackingUsedSec);
   const addTrackingTime = useStore((s) => s.addTrackingTime);
   const unlockTracking = useStore((s) => s.unlockTracking);

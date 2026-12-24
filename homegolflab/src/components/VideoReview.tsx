@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { hasAll } from '@/lib/plans';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { debugReview, type DebugBag } from '@/lib/debugHook';
 import { frameOf, makeClock, type Clock } from '@/lib/media/clock';
@@ -36,7 +37,7 @@ const chip = (on: boolean) => `h-9 px-3 rounded-full text-xs font-semibold borde
  */
 export default function VideoReview({ r, mediaId, poseTrackId, manual: manualIn, onManual }: Props) {
   const flags = useFlags();
-  const premium = useStore((s) => s.profile.premium);
+  const premium = useStore((s) => hasAll(s.profile));
   const [exporting, setExporting] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);

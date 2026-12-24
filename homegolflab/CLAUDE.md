@@ -13,6 +13,8 @@ Dueño: Ryan. Responder y escribir la interfaz en español.
 - Swing: subir video es gratis (1 por día); análisis en vivo es Premium.
 - Sin backend ni cuentas todavía: los datos se guardan en el dispositivo (`src/store.ts`, zustand persist). Perfil lleva a `/premium` (opciones de Premium y oferta Early Adopter de 119,99 USD) con la compra apagada (`PURCHASES_ENABLED = false`: «Disponible pronto», no cobra). El interruptor de Premium de prueba solo existe en builds internas (`PremiumTestSwitch`). Los pagos reales irán por compras dentro de las tiendas.
 
+**Versión 1 (Ryan, 24 dic 2026):** un solo pago al descargar (`PAID_APP` en `src/lib/plans.ts`, precio de referencia 9,99 USD, propuesto), sin suscripción, anuncios, cuentas ni servidor; los videos no salen del teléfono. Sustituye lo dicho en «Decisiones tomadas» y «Monetización» sobre gratis, Premium y Early Adopter.
+
 ## Honestidad de las medidas
 **Enfoque en dos medidas (Ryan, 24 dic 2026):** con `FOCUS_ONLY` (`src/lib/focus.ts`) el swing muestra solo tempo (de frente) e inclinación del tronco al inicio y cuánto se repite (desde atrás), sin nota ni medallas por nota. Lo demás se sigue calculando y guardando. Las referencias (`REF`) son orientativas, de un estudio 2D pequeño sin validar contra la app.
 

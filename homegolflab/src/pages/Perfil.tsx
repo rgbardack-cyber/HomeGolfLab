@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PAID_APP } from '@/lib/plans';
 import { TermsText } from '@/components/Terms';
 import { Link } from 'react-router-dom';
 import { Check, Crown, User } from 'lucide-react';
@@ -65,21 +66,23 @@ export default function Perfil() {
         <p className="text-[11px] text-muted-foreground">{t('lang.note')}</p>
       </Card>
 
-      <Card className={`space-y-4 ${profile.premium ? 'border-accent bg-accent/5' : ''}`}>
-        <div className="flex items-center gap-3">
-          <span className="w-11 h-11 rounded-xl bg-accent/20 flex items-center justify-center"><Crown className="w-5 h-5 text-accent" /></span>
-          <div>
-            <h2 className="font-heading text-lg font-semibold">{profile.premium ? t('perfil.premiumActive') : t('perfil.freePlan')}</h2>
-            <p className="text-xs text-muted-foreground">{profile.premium ? t('perfil.haveAll') : t('perfil.pitch')}</p>
+      {!PAID_APP && (
+        <Card className={`space-y-4 ${profile.premium ? 'border-accent bg-accent/5' : ''}`}>
+          <div className="flex items-center gap-3">
+            <span className="w-11 h-11 rounded-xl bg-accent/20 flex items-center justify-center"><Crown className="w-5 h-5 text-accent" /></span>
+            <div>
+              <h2 className="font-heading text-lg font-semibold">{profile.premium ? t('perfil.premiumActive') : t('perfil.freePlan')}</h2>
+              <p className="text-xs text-muted-foreground">{profile.premium ? t('perfil.haveAll') : t('perfil.pitch')}</p>
+            </div>
           </div>
-        </div>
-        <div className="grid sm:grid-cols-2 gap-4 text-sm">
-          <ul className="space-y-1.5"><li className="font-semibold text-muted-foreground">{t('perfil.free')}</li>{FREE_LIST.map((f) => <li key={f} className="flex gap-2"><Check className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />{t(f)}</li>)}</ul>
-          <ul className="space-y-1.5"><li className="font-semibold text-primary">{t('perfil.premium')}</li>{PREMIUM.map((f) => <li key={f} className="flex gap-2"><Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />{t(f)}</li>)}</ul>
-        </div>
-        {!profile.premium && <Link to="/premium" className="inline-flex w-full items-center justify-center h-11 px-5 rounded-xl bg-accent text-accent-foreground font-medium">{t('perfil.getPremium')}</Link>}
-        {INTERNAL && <PremiumTestSwitch />}
-      </Card>
+          <div className="grid sm:grid-cols-2 gap-4 text-sm">
+            <ul className="space-y-1.5"><li className="font-semibold text-muted-foreground">{t('perfil.free')}</li>{FREE_LIST.map((f) => <li key={f} className="flex gap-2"><Check className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />{t(f)}</li>)}</ul>
+            <ul className="space-y-1.5"><li className="font-semibold text-primary">{t('perfil.premium')}</li>{PREMIUM.map((f) => <li key={f} className="flex gap-2"><Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />{t(f)}</li>)}</ul>
+          </div>
+          {!profile.premium && <Link to="/premium" className="inline-flex w-full items-center justify-center h-11 px-5 rounded-xl bg-accent text-accent-foreground font-medium">{t('perfil.getPremium')}</Link>}
+          {INTERNAL && <PremiumTestSwitch />}
+        </Card>
+      )}
 
       {anyMediaFlag(flags) && <StorageCard />}
 

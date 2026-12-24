@@ -103,3 +103,12 @@ export const PURCHASES_ENABLED = false;
 
 /** Precio de lanzamiento del pase Early Adopter en USD (R8, revisada el 24 nov 2026). La tienda muestra el precio final con impuestos. */
 export const EARLY_ADOPTER_PRICE_USD = 119.99;
+
+/**
+ * Un solo pago (Ryan, 24 dic 2026): la app se vende una vez al descargarla en la tienda, sin suscripción, anuncios ni
+ * cuentas. Con `PAID_APP` todo está desbloqueado y la pantalla `/premium` no existe; la tienda cobra y devuelve la
+ * descarga al reinstalar. El precio se fija en la tienda; `APP_PRICE_USD` es la referencia acordada (propuesta).
+ */
+export const PAID_APP: boolean = true;
+export const APP_PRICE_USD = 9.99;
+export const hasAll = (p: { premium: boolean }): boolean => PAID_APP || p.premium;

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { hasAll } from '@/lib/plans';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Activity, ArrowLeft, Camera, CheckCircle2, Loader2, RefreshCw, Square, Upload, Video, AlertTriangle, Wrench, Sparkles } from 'lucide-react';
 import { FREE, swingUploadsToday, useStore } from '@/store';
@@ -38,7 +39,7 @@ type Tab = 'video' | 'live';
 type ViewChoice = SwingView | 'auto';
 
 export default function Swing() {
-  const premium = useStore((s) => s.profile.premium);
+  const premium = useStore((s) => hasAll(s.profile));
   const mode = useStore((s) => s.mode);
   const [tab, setTab] = useState<Tab>('video');
   const [view, setView] = useState<ViewChoice>('auto');
@@ -128,7 +129,7 @@ const POS_OF: Record<string, Position> = { Inicio: 'inicio', Tope: 'tope', Impac
 
 /** Coach con IA (Premium): lee las tres fotos y comenta lo que las reglas no miden. Se pide a mano porque cuesta por uso. */
 function AiCoachCard({ r, shots }: { r: SwingResult; shots: Shot[] }) {
-  const premium = useStore((s) => s.profile.premium);
+  const premium = useStore((s) => hasAll(s.profile));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [quotaHit, setQuotaHit] = useState(false);
@@ -667,7 +668,7 @@ function UploadAnalyzer({ view }: { view: ViewChoice }) {
   const [analyzed, setAnalyzed] = useState(false);
   const savedRef = useRef(false);
   const used = swingUploadsToday(sessions);
-  const quota = uploadQuota({ premium: profile.premium, used, limit: FREE.swingUploadsPerDay, analyzedThisFile: analyzed });
+  const quota = uploadQuota({ premium: hasAll(profile), used, limit: FREE.swingUploadsPerDay, analyzedThisFile: analyzed });
 
   useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
 
@@ -684,7 +685,7 @@ function UploadAnalyzer({ view }: { view: ViewChoice }) {
     const v = videoRef.current;
     if (!v) return;
     // Defensa extra contra dobles toques y reanálisis gratis del mismo archivo (el botón ya viene deshabilitado).
-    if (!profile.premium && savedRef.current) return;
+    if (!hasAll(profile) && savedRef.current) return;
     const token = ++tokenRef.current;
     setBusy(true); setError(null); setResult(null); setShots([]); setWarn(null);
     // Gancho de QA (solo en desarrollo, ver lib/debugHook.ts): en producción `dbg` es null y nada de esto entra al paquete.
@@ -866,7 +867,7 @@ function UploadAnalyzer({ view }: { view: ViewChoice }) {
             <Button variant="outline" disabled={busy || choosing} onClick={() => { tokenRef.current++; setSaved(null); setMediaNotice(null); setUrl(null); setResult(null); setError(null); setShots([]); setWarn(null); setTooLong(null); setAnalyzed(false); savedRef.current = false; setChoices([]); }} aria-label={t('sw.060')}><RefreshCw className="w-5 h-5" /></Button>
           </div>
         )}
-        {!profile.premium && <p className="text-xs text-muted-foreground text-center">{t('sw2.freeLeft', { n: Math.max(0, FREE.swingUploadsPerDay - used), total: FREE.swingUploadsPerDay })}</p>}
+        {!hasAll(profile) && <p className="text-xs text-muted-foreground text-center">{t('sw2.freeLeft', { n: Math.max(0, FREE.swingUploadsPerDay - used), total: FREE.swingUploadsPerDay })}</p>}
       </Card>
       {!url && <HowToRecord />}
       {tooLong && (

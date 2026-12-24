@@ -8,6 +8,7 @@ import { runCleanup } from '@/lib/media/cleanup';
 import { useT, type Key } from '@/i18n';
 import { TermsGate } from '@/components/Terms';
 import { termsAccepted } from '@/lib/terms';
+import { PAID_APP } from '@/lib/plans';
 import { getMediaStore } from '@/lib/media/store';
 import Home from '@/pages/Home';
 import Swing from '@/pages/Swing';
@@ -103,7 +104,7 @@ export default function App() {
           <Route path="/logros" element={<Logros />} />
           <Route path="/perfil" element={<Perfil />} />
           <Route path="/comparar" element={<Comparar />} />
-          <Route path="/premium" element={<Premium />} />
+          {!PAID_APP && <Route path="/premium" element={<Premium />} />}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { hasAll } from '@/lib/plans';
 import { Link } from 'react-router-dom';
 import { Crown, Download, Loader2, Share2, X } from 'lucide-react';
 import { adsAvailable, nativeAds, rewardedAds, type AdOutcome } from '@/lib/ads';
@@ -126,7 +127,7 @@ export default function ExportSheet({ r, mediaId, poseTrackId, manual, premium, 
 
   /** Dependencias de la compuerta (F9): el almacenamiento del pase, el anuncio y el aviso previo. */
   const gateDeps = useCallback((): RunnerDeps => ({
-    getCtx: () => { const s = useStore.getState(); return { now: Date.now(), premium: s.profile.premium, consent: s.adsConsent, passes: s.exportPasses, freeExportDate: s.freeExportDate, today: todayISO() }; },
+    getCtx: () => { const s = useStore.getState(); return { now: Date.now(), premium: hasAll(s.profile), consent: s.adsConsent, passes: s.exportPasses, freeExportDate: s.freeExportDate, today: todayISO() }; },
     apply: (e) => {
       const s = useStore.getState();
       if (e.grant) s.grantExportPass(e.grant.rewardEventId?.startsWith('placeholder-') ? { ...e.grant, via: 'placeholder' } : e.grant, Date.now());
