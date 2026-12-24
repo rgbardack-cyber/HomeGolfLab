@@ -35,7 +35,7 @@ workflows:
       - name: Compilar la app
         script: |
           cd homegolflab/ios/App
-          xcode-project build-ipa --workspace App.xcworkspace --scheme App
+          xcode-project build-ipa --project App.xcodeproj --scheme App
     artifacts:
       - homegolflab/ios/App/build/ios/ipa/*.ipa
     publishing:

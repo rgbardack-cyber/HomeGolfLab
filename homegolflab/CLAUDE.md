@@ -8,6 +8,7 @@ Dueño: Ryan. Responder y escribir la interfaz en español.
 ## Decisiones tomadas
 - Nombre visible: HomeGolf LAB (decidido el 24 nov 2026). Identificadores en minúsculas (`homegolflab`); repo y URL de Pages siguen como HomeGolfLab.
 - Plataforma: web React + Vite + Tailwind, empaquetada con Capacitor para App Store y Play Store (`capacitor.config.ts`, appId `com.homegolflab.app`). Todo debe funcionar dentro de la app sin depender de servidores externos: el modelo de postura y el motor WASM están en `public/`.
+- iPhone (24 dic 2026): proyecto nativo en `ios/`. En la Mac: `TEAM=… DEVICE=… ./scripts/iphone.sh`. La compilación Debug usa `com.homegolflab.app.prueba` (cuenta gratis, caduca a los 7 días); Release conserva `com.homegolflab.app`. Sin AdMob en nativo (`includePlugins`).
 - Dos modos: **Casa** y **Cancha** (selector en el encabezado). HomeLAB es solo de Casa.
 - Versión 1 = Análisis de swing, HomeLAB, Ball tracking y medallas. Los desafíos quedan para una actualización futura.
 - Swing: subir video es gratis (1 por día); análisis en vivo es Premium.
